@@ -10,7 +10,13 @@ int main(void) {
         stampa(&p);
         int r, c;
         printf("Turno di %c. Inserisci riga e colonna (0-2): ", turno);
-        scanf("%d %d", &r, &c);
+        if (scanf("%d %d", &r, &c) != 2) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) {
+            }
+            printf("Input non valido. Inserisci due numeri.\n");
+            continue;
+        }
         if (gioca_mossa(&p, r, c, turno)) {
             // cambia turno
             turno = (turno == X) ? O : X;
@@ -20,7 +26,7 @@ int main(void) {
     }
     
     stampa(&p);
-    
+
     if (vincitore(&p) != VUOTA) {
         printf("Ha vinto %c!\n", vincitore(&p));
     } else {
